@@ -18,8 +18,11 @@ const game = new Game();
 let lastTime = performance.now();
 
 function loop(now: number): void {
-  // Pi Zero WH 向けに 30FPS 前後で安定させたい場合は下の2行のコメントを外す
-  if (now - lastTime < 30) { requestAnimationFrame(loop); return; }
+  // 50ms (=最大20FPS) 未満ならスキップしてCPUに余力を持たせる
+  if (now - lastTime < 50) {
+    requestAnimationFrame(loop);
+    return;
+  }
 
   const dt = Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
