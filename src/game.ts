@@ -1632,15 +1632,13 @@ export class Game {
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(bx - 1, by - 1, 2, 2);
       } else {
-        // 敵の通常弾：黒縁付きの丸い赤弾＋白芯
+        // 敵の通常弾：軽量なドット円（arcを使わずfillRectで高速描画）
         ctx.fillStyle = '#141622';
-        ctx.beginPath();
-        ctx.arc(bx, by, r + 1, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(bx - r - 1, by - r, (r + 1) * 2, r * 2);
+        ctx.fillRect(bx - r, by - r - 1, r * 2, (r + 1) * 2);
         ctx.fillStyle = b.color;
-        ctx.beginPath();
-        ctx.arc(bx, by, r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(bx - r, by - r + 1, r * 2, (r - 1) * 2);
+        ctx.fillRect(bx - r + 1, by - r, (r - 1) * 2, r * 2);
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(bx - 1, by - 1, 2, 2);
       }
@@ -2079,7 +2077,7 @@ export class Game {
     // 文字が見やすいように上部と下部だけうっすら暗くする
     ctx.fillStyle = 'rgba(16, 16, 24, 0.35)';
     ctx.fillRect(0, 0, INTERNAL_WIDTH, 110);
-    ctx.fillRect(0, 190, INTERNAL_WIDTH, 50);
+    ctx.fillRect(0, 178, INTERNAL_WIDTH, 62);
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#e0f2fe';
@@ -2101,13 +2099,16 @@ export class Game {
     if (Math.floor(this.titleTimer * 2.2) % 2 === 0) {
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 10px monospace';
-      ctx.fillText('PRESS START / ENTER', INTERNAL_WIDTH / 2, 204);
+      ctx.fillText('PRESS START / ENTER', INTERNAL_WIDTH / 2, 194);
     }
 
     ctx.fillStyle = '#e2e8f0';
-    ctx.font = '8px monospace';
-    ctx.fillText('WASD: MOVE   J: ATK   K: DASH', INTERNAL_WIDTH / 2, 222);
-    ctx.fillText('U / I / O / P / L / ; : SKILLS', INTERNAL_WIDTH / 2, 233);
+    ctx.font = '7px monospace';
+    ctx.fillText('STICK/WASD: MOVE   [R-MINI/ENTER]: START', INTERNAL_WIDTH / 2, 208);
+    ctx.fillText('TOP 4 (U/I/O/P): SKILL 1-4', INTERNAL_WIDTH / 2, 218);
+    ctx.fillText('BOT 4 (J/K/L/;): ATK / DASH / SKILL 5-6', INTERNAL_WIDTH / 2, 228);
+    ctx.fillStyle = '#ffd166';
+    ctx.fillText('[L-MINI HOLD]: SHUTDOWN', INTERNAL_WIDTH / 2, 237);
     ctx.textAlign = 'left';
   }
 
