@@ -2,7 +2,7 @@
 
 ブラウザで遊べる、見下ろし型のアクションローグライクです。PCのキーボードのほか、**自作アーケードコントローラーとRaspberry Piをつないだ実機**でも遊べます。
 
-![ゲーム画面]<img width="957" height="577" alt="スクリーンショット 2026-12-30 123709" src="https://github.com/user-attachments/assets/18317b9b-022b-4440-9841-79b8887e4451" />
+<img width="957" height="577" alt="スクリーンショット 2026-12-30 123709" src="https://github.com/user-attachments/assets/18317b9b-022b-4440-9841-79b8887e4451" />
 
 <img width="962" height="570" alt="スクリーンショット 2026-12-30 123722" src="https://github.com/user-attachments/assets/7b988417-f9e8-43c1-bfcb-eb5dfd50bdd3" />
 
@@ -60,7 +60,7 @@ TypeScript / Vite / Canvas 2D API（ゲームエンジン不使用）
 
 ## 自作アーケード実機
 
-![実機の写真]<img width="3000" height="2250" alt="無題267_20261230123550" src="https://github.com/user-attachments/assets/12429659-a8b7-473b-829b-8b3c92728b4e" />
+<img width="3000" height="2250" alt="無題267_20261230123550" src="https://github.com/user-attachments/assets/12429659-a8b7-473b-829b-8b3c92728b4e" />
 
 ### 構成
 
@@ -72,7 +72,7 @@ TypeScript / Vite / Canvas 2D API（ゲームエンジン不使用）
 | 操作 | レバー + メイン8ボタン + ユーティリティ用の小ボタン |
 | 入力変換 | `joy2key.py`（evdev + UInput）でUSBコントローラー入力を仮想キーボード入力に変換（systemdで自動起動） |
 
-![配線の様子]<img width="4032" height="3024" alt="IMG_9031" src="https://github.com/user-attachments/assets/89745e4c-3166-4a28-b81f-f21012851747" />
+<img width="4032" height="3024" alt="IMG_9031" src="https://github.com/user-attachments/assets/89745e4c-3166-4a28-b81f-f21012851747" />
 
 ### デプロイ
 
